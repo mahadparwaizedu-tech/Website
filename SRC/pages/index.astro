@@ -1,11 +1,16 @@
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>My Recipes</title>
-  </head>
-  <body>
-    <h1>My Recipes</h1>
-    <p>Coming soon!</p>
-  </body>
-</html>
+---
+import Base from '../layouts/Base.astro';
+const recipes = Object.values(import.meta.glob('./recipes/*.md', { eager: true }));
+---
+<Base title="My Recipes">
+  <h1>All recipes</h1>
+  <div class="grid">
+    {recipes.map((r) => (
+      <a class="card" href={r.url}>
+        <img src={r.frontmatter.image} alt={r.frontmatter.title} />
+        <h2>{r.frontmatter.title}</h2>
+        <p>{r.frontmatter.description}</p>
+      </a>
+    ))}
+  </div>
+</Base>
